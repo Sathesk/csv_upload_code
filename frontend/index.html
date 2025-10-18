@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>Upload CSV File</h2>
+    <input type="file" id="fileInput" accept=".csv" />
+    <button onclick="uploadFile()">Upload</button>
+
+    <script>
+      async function uploadFile() {
+        const file = document.getElementById("fileInput").files[0];
+        if (!file) return alert("Please select a CSV file");
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        const response = await fetch("http://localhost:5000/api/upload", {
+          method: "POST",
+          body: formData,
+        });
+
+        const data = await response.json();
+        console.log(data);
+        alert(data.message);
+      }
+    </script>
+  </body>
+</html>
